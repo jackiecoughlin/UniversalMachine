@@ -1,0 +1,220 @@
+Project Creators: 
+- Bryan Cho bcho01
+- Jackie Coughlin jcough05
+
+Help: Milo, Siara, Gaby, Catherine, Rachel, Max, Dan, Bill, Amitis, Darya, 
+      Bella, Luke, Sam H (all lab TAs)
+
+
+What has been correctly implemented: all
+
+Design Departures: We originally were going to use an array to store each
+    memory segment, but we departed from this to use a sequence instead.
+
+
+Architecture: UM state module (intializes um and executes instructions), 
+  program module (highlest level module that other modules interact with, 
+  includes main function), and the load module that loads the program file. 
+
+  We divided up the modules like this because we wanted to make a separate file
+  for when the user wanted to just load the file (because the user may
+  not want to use our implementation of the um), the umstate module (which 
+  creates our um object and implements executions), and the program module
+  which is the highest level function that loops to execute all the appropriate
+  instructions. This makes it easy for the client to insert in certain
+  modules as needed. The user knows the structure of our umstate struct so, if
+  the user wanted to use a different implementation of initially loading the
+  0 memory segment or wanted a different looping structure, the client has 
+  control over how to implement these changes. Although this is slightly
+  unorthodox, we believe the user should have control over this because 
+  the umstate module (the executions) is all in one module. 
+
+
+50 Million Instructions Time: 70 million instructions in midmark, 9 seconds 
+  9 seconds/70 million instructions = approximately 6.4 seconds to run 
+  50 million instructions 
+
+
+UM Unit Test: 
+
+* For details on how we tested our unit tests, check comments left in umlab.c
+and unit_test.c. We outline every single condition and then checked it with
+the expected value. 
+
+
+umlab.c 
+- Tests using um binary instructions
+  These tests test every um instruction including arithmetic operations.
+1. void build_simple_conditional_test(Seq_T stream)
+/* Case 0: Conditional Test */
+/* Unit test for conditional move operation that verifies the conditional 
+move correctly updtes a register when the condition is non-zero and does not 
+update the register when the condition is 0 */
+
+2. void build_segmented_simple_test(Seq_T stream)
+/* Case 1: Segmented Load */
+/* Unit test for the segmented load operation in the UM that verifies a value 
+cn be correctly loaded from a specific segment and offset in memory */
+
+3. void build_add_test(Seq_T stream)
+/* Case 3: complex add test */
+/* Unit test for the add operation in the UM verifying that the add operation
+correctly computes the sum of two registers and stores the result in a 
+destination register. Also responsible for testing the addition of multiple 
+registers */
+
+4. void build_simple_add(Seq_T stream)
+/* Case 3: Addition */
+/* Unit test for the addition operation in the UM verifying that the add 
+operation correctly computes the sum of two registers and stores the result 
+in a destination register */
+
+5. void build_simple_multiplication_test(Seq_T stream)
+/* Case 4: Multiplication simple */
+/* Unit test for the multiplication operation in the UM verifying that the 
+multiplication operation correctly computes the product of two registers 
+and stores the result in a destination register */
+
+6. void build_multiplication_test(Seq_T stream)
+/* Unit test for the multiplication operation in the UM verifying that the 
+operation correctly computes the product of two registers and stores the 
+result in a destination register. It also tests consecutive multiplication 
+instructions. */
+
+7. void build_simple_division_test(Seq_T stream)
+/* Case 5: Division Simple */
+/* Unit test for the division operation in the UM verifying that the operation
+correctly computes the quotient of two registers and stores the result in a
+destination register */
+
+8. void build_division_test(Seq_T stream)
+/* Case 5: Division (more complex) */
+/* Unit test for the division operation in the UM verifying that the 
+operation correctly computes the quotient of two registers and stores the 
+result in a destination register. It also tests consecutive division 
+operations */
+
+9. void build_nand_simple_test(Seq_T stream)
+/* Case 6: Bitwise NAND */
+/* Unit test for the NAND operation in the UM verifying that the NAND
+operation correctly computes the bitwise NAND of two registers and stores 
+the result in a destination register */
+
+10. void build_nand_simple_test2(Seq_T stream)
+/* Case 6: Bitwise NAND 2 */
+/* Unit test for the NAND operation in the UM verifying the NAND opertion 
+correctly computes the bitwise NAND of two registers with different values 
+and stores the result in a destination register */
+
+11. void build_halt_test(Seq_T stream)
+/* Case 7: Halt */
+/* Unit test for the halt in the UM verifying that the halt operation 
+correctly terminates the program execution */
+
+12. void build_load_test(Seq_T stream)
+/* Case 13: Load Value */
+/* Constructs a unit test for the load value operation in the UM verifying 
+that the load value operation correctly loads values into registers and 
+outputs them */
+
+13. void build_verbose_halt_test(Seq_T stream)
+/* Case 13: Load Value (more complex) */
+/* Constructs a unit test for the halt and load value instructions 
+verifying that the halt operation immediately terminates program execution 
+even if additional instructions (loadval) are added after the halt 
+instruction is called */
+
+14. void build_basic_add(Seq_T stream)
+/* Case 13: loadval, Case 3: Addition, Case 5: Division */
+/* Constructs a unit test for the addition and division operations in the UM 
+verifying that the ddition operation correctly computes the sum of two 
+registers and that the division operation correctly computes the quotient 
+of two registers such that the registers being passed to division had been
+previously operated on by addition */
+
+15. void build_full_input_test(Seq_T stream)
+/* Case 11: Input */
+/* Unit test for the input operation in the UM verifying the input operation
+correctly reads a character from standard input and stores it in a register. 
+It also ensures the stored value can be correctly output */
+
+16. void build_digit_test(Seq_T stream)
+/* Case 13: loadval, Case 3: addition */
+/* Constructs a unit test for the addition and loadval operations in the UM
+verifying the addition operation correctly computes the sum of two registers 
+and stores the result in a destination register. It also ensures that the 
+result is correctly output as a character */
+
+17. void build_map_segment_test(Seq_T stream)
+/* Case 8: Map Segment and Case 2: Segmented Store */
+/* Tests both for map segment and segmented store */
+
+18. void build_load_program_test(Seq_T stream)
+/* Case 12: Load Program */
+/* loads a program from a different segment
+   if program infinite loops or segfaults, then the functionality does not work
+   as intended */
+
+19. void build_load_program_zero(Seq_T stream)
+/* Case 12: Load Program */
+/* loads a program into segment zero from segment zero; basically, segment
+zero should not change, however the program counter should change (skipping
+over )*/
+
+
+- unit_test.c 
+  These tests are more extensive tests for when we are using memory within our
+  um object
+1. void load_program_test(UMstate um)
+/* Case 12: load program */
+/* Test for the load program ooperation in the UM verifying a segment can be 
+created, populated with values, and added to the memory segments of UM. Also 
+checks the length of memory segments is properly updated after adding new 
+segment */
+
+2. void map_test_example(UMstate um)
+/* Case 8: Map Segment */
+/* Test for the map segment operation in the UM verifying a new segment is 
+correctly created, intialized, and added to the memory_segments sequence. 
+Also checks segment is correctly stored in specified register */
+
+3. void memory_segment_test(UMstate um)
+/* Case 1: Segmented Load */
+/* Test for memory segment operations in the UM and verifies segments can 
+be created, populated with values, and ensures the registers are updated 
+to proper location specified */
+
+4. void memory_segment_test2(UMstate um)
+/* Case 1: Segmented Load */
+/* Test for memory segment operations in the UM and verifies segments can 
+be created, populated with values, and ensures the registers are updated 
+to proper location specified */
+
+5. void segmented_store_test(UMstate um)
+/* Case 2: Segmented Store */
+/* Constructs a test for the segmented store operation in the UM verifying 
+that a value from a register is correctly stored in a specific segment at a
+specified offset in memory */
+
+6. void load_add_test(UMstate um)
+/* ensure all added instructions were added */
+
+7. void multiple_words(UMstate um)
+/* multiple instructions added and checked with asserts */
+/* from file.txt */
+
+8. void load_halt_test(UMstate um)
+/* loaded file that had an opcode with halt */
+
+9. void load_file_test(UMstate um)
+/* checked if file loaded for load2.txt */
+
+10. void initialize_test(UMstate um)
+/* check um was correctly initialized */
+
+
+Hours: 
+
+Analyzing the assignment: ~ 2 hours
+Preparing the design: ~ 8 hours
+Remaining parts of the assignment: ~ 30 hours
